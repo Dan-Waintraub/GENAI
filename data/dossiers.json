@@ -1,0 +1,48 @@
+{
+  "_info": "Dossiers fictifs (aucune donnée personnelle réelle). true = pièce fournie.",
+  "D01": {
+    "etudiant": "Étudiant A (fictif)",
+    "ville_depart": "Paris",
+    "duree_mois": 5,
+    "budget": 4000,
+    "bourse_mensuelle": 350,
+    "transport": "avion",
+    "pieces": {"learning_agreement": true, "contrat_bourse": true, "piece_identite": true, "assurance": true, "ceam": true, "certificat_langue": true}
+  },
+  "D02": {
+    "etudiant": "Étudiant B (fictif)",
+    "ville_depart": "Paris",
+    "duree_mois": 5,
+    "budget": 4000,
+    "bourse_mensuelle": 300,
+    "transport": "bus",
+    "pieces": {"learning_agreement": true, "contrat_bourse": true, "piece_identite": true, "assurance": true, "ceam": false, "certificat_langue": false}
+  },
+  "D03": {
+    "etudiant": "Étudiant C (fictif)",
+    "ville_depart": "Lyon",
+    "duree_mois": 5,
+    "budget": 4000,
+    "bourse_mensuelle": 300,
+    "transport": "avion",
+    "pieces": {"learning_agreement": false, "contrat_bourse": true, "piece_identite": true, "assurance": true, "ceam": true, "certificat_langue": true}
+  },
+  "D04": {
+    "etudiant": "Étudiant D (fictif)",
+    "ville_depart": "Lyon",
+    "duree_mois": 5,
+    "budget": 4500,
+    "bourse_mensuelle": 250,
+    "transport": "bus",
+    "pieces": {"learning_agreement": true, "contrat_bourse": true, "piece_identite": true, "assurance": true, "ceam": true, "certificat_langue": true}
+  },
+  "D05": {
+    "etudiant": "Étudiant E (fictif)",
+    "ville_depart": "Paris",
+    "duree_mois": 5,
+    "budget": 3000,
+    "bourse_mensuelle": 300,
+    "transport": "train",
+    "pieces": {"learning_agreement": true, "contrat_bourse": true, "piece_identite": true, "assurance": false, "ceam": true, "certificat_langue": true}
+  }
+}

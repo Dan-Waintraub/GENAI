@@ -1,0 +1,16 @@
+{
+  "_info": "Table figée pour rendre les calculs de budget reproductibles. Le loyer, la caution, les frais d'agence et l'assurance viennent des pages de l'UGR (voir corpus). Les autres postes sont nos estimations.",
+  "mensuel": {
+    "loyer_colocation": 325,
+    "alimentation": 220,
+    "transport_local": 25,
+    "telephone": 15,
+    "loisirs_sorties": 120,
+    "divers": 45
+  },
+  "ponctuel": {
+    "caution": 325,
+    "frais_agence": 325,
+    "assurance_ergo": 147.38
+  }
+}

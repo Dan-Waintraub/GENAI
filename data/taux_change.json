@@ -1,0 +1,8 @@
+{
+  "_info": "Taux figés le 30/11/2026 pour les tests (valeurs indicatives). 1 EUR = x devise.",
+  "EUR": 1.0,
+  "USD": 1.10,
+  "GBP": 0.85,
+  "CHF": 0.95,
+  "MAD": 10.80
+}

@@ -1,0 +1,13 @@
+{
+  "_info": "Tarifs aller simple figés pour les tests (prix indicatifs, pas des vrais horaires). distance_km = distance à vol d'oiseau, utilisée pour le forfait voyage Erasmus+.",
+  "trajets": [
+    {"depart": "Paris", "arrivee": "Grenade", "mode": "avion", "prix": 120, "duree_h": 5, "distance_km": 1386, "vert": false},
+    {"depart": "Paris", "arrivee": "Grenade", "mode": "train", "prix": 160, "duree_h": 13, "distance_km": 1386, "vert": true},
+    {"depart": "Paris", "arrivee": "Grenade", "mode": "bus", "prix": 95, "duree_h": 24, "distance_km": 1386, "vert": true},
+    {"depart": "Lyon", "arrivee": "Grenade", "mode": "avion", "prix": 140, "duree_h": 5, "distance_km": 1260, "vert": false},
+    {"depart": "Lyon", "arrivee": "Grenade", "mode": "bus", "prix": 85, "duree_h": 21, "distance_km": 1260, "vert": true},
+    {"depart": "Grenade", "arrivee": "Madrid", "mode": "bus", "prix": 25, "duree_h": 5, "distance_km": 360, "vert": true},
+    {"depart": "Grenade", "arrivee": "Seville", "mode": "bus", "prix": 20, "duree_h": 3, "distance_km": 210, "vert": true},
+    {"depart": "Grenade", "arrivee": "Tanger", "mode": "bus", "prix": 55, "duree_h": 8, "distance_km": 270, "vert": true}
+  ]
+}

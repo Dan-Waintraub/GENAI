@@ -1,0 +1,40 @@
+{"id": "Q01", "type": "document", "question": "Quelle est la durée minimale et maximale d'une mobilité d'études Erasmus+ ?", "sections_attendues": ["erasmus_programme#3"], "mots_cles": ["2 mois", "12 mois"]}
+{"id": "Q02", "type": "document", "question": "Combien de mois de mobilité Erasmus+ peut-on faire au maximum pendant un même cycle d'études ?", "sections_attendues": ["erasmus_programme#4"], "mots_cles": ["12 mois"]}
+{"id": "Q03", "type": "document", "question": "Dans quel groupe de pays se trouve l'Espagne pour la bourse Erasmus+ ?", "sections_attendues": ["erasmus_bourses#2"], "mots_cles": ["groupe 2"]}
+{"id": "Q04", "type": "document", "question": "Quelle est la fourchette du montant mensuel de la bourse Erasmus+ pour partir étudier en Espagne ?", "sections_attendues": ["erasmus_bourses#2"], "mots_cles": ["225", "550"]}
+{"id": "Q05", "type": "document", "question": "Combien peut rapporter par mois le complément inclusion de la bourse Erasmus+ ?", "sections_attendues": ["erasmus_bourses#3"], "mots_cles": ["250"]}
+{"id": "Q06", "type": "document", "question": "Quel est le forfait voyage Erasmus+ pour un voyage vert entre 500 et 1 999 km ?", "sections_attendues": ["erasmus_bourses#5"], "mots_cles": ["417"]}
+{"id": "Q07", "type": "document", "question": "Est-ce que je dois payer des frais d'inscription à l'Université de Grenade pendant mon Erasmus ?", "sections_attendues": ["erasmus_programme#7"], "mots_cles": [["aucun", "pas de frais", "ne doit", "pas à payer", "pas besoin", "ne payez pas", "n'avez pas à", "pas payer"]]}
+{"id": "Q08", "type": "document", "question": "Combien de crédits ECTS correspondent à une année universitaire complète en Erasmus+ ?", "sections_attendues": ["erasmus_programme#5"], "mots_cles": ["60"]}
+{"id": "Q09", "type": "document", "question": "Quand faut-il faire sa candidature en ligne à l'Université de Grenade pour un séjour au second semestre ?", "sections_attendues": ["ugr_candidature#1"], "mots_cles": ["31 octobre"]}
+{"id": "Q10", "type": "document", "question": "Quelle est la date limite de candidature à l'Université de Grenade pour un séjour au premier semestre ?", "sections_attendues": ["ugr_candidature#1"], "mots_cles": ["15 mai"]}
+{"id": "Q11", "type": "document", "question": "Quel niveau d'espagnol l'Université de Grenade recommande-t-elle aux étudiants en échange ?", "sections_attendues": ["ugr_candidature#4"], "mots_cles": ["B1"]}
+{"id": "Q12", "type": "document", "question": "Quand commencent les cours du second semestre 2026-2027 à l'Université de Grenade ?", "sections_attendues": ["ugr_arrivee#2"], "mots_cles": ["15 février"]}
+{"id": "Q13", "type": "document", "question": "Quand ont lieu les journées d'accueil générales du premier semestre 2026-2027 à l'UGR ?", "sections_attendues": ["ugr_arrivee#4"], "mots_cles": ["9 septembre"]}
+{"id": "Q14", "type": "document", "question": "Combien coûte une chambre en colocation à Grenade ?", "sections_attendues": ["ugr_vie_pratique#2"], "mots_cles": ["300", "350"]}
+{"id": "Q15", "type": "document", "question": "Combien coûte l'assurance ERGO proposée par l'Université de Grenade ?", "sections_attendues": ["ugr_vie_pratique#4"], "mots_cles": ["147"]}
+{"id": "Q16", "type": "document", "question": "Quel numéro appeler en cas d'urgence en Espagne ?", "sections_attendues": ["ugr_vie_pratique#5"], "mots_cles": ["112"]}
+{"id": "Q17", "type": "document", "question": "Au bout de combien de temps de séjour l'Espagne peut-elle me demander de m'enregistrer auprès des autorités ?", "sections_attendues": ["sejour_ue_etudiant#3", "sejour_ue_etudiant#2"], "mots_cles": ["3 mois"]}
+{"id": "Q18", "type": "document", "question": "Quels documents peut-on me demander pour m'enregistrer comme étudiant dans un autre pays de l'UE ?", "sections_attendues": ["sejour_ue_etudiant#4"], "mots_cles": ["inscription", "assurance", ["ressources", "revenu"]]}
+{"id": "Q19", "type": "document", "question": "Quelles sont les pièces obligatoires du dossier de départ à envoyer aux relations internationales ?", "sections_attendues": ["procedure_ri_ecole#1"], "mots_cles": [["learning agreement", "contrat pédagogique"], "CEAM", ["certificat", "B1"]]}
+{"id": "Q20", "type": "document", "question": "Quel outil en ligne permet d'améliorer son niveau de langue avant ou pendant une mobilité Erasmus+ ?", "sections_attendues": ["erasmus_programme#8"], "mots_cles": ["OLS"]}
+{"id": "A01", "type": "absente", "question": "Combien coûte un cours d'espagnol au Centro de Lenguas Modernas de Grenade ?"}
+{"id": "A02", "type": "absente", "question": "Quel est le prix d'une chambre dans un Colegio Mayor à Grenade ?"}
+{"id": "A03", "type": "absente", "question": "Combien coûte la taxe pour obtenir le certificat d'enregistrement de citoyen de l'UE en Espagne ?"}
+{"id": "A04", "type": "absente", "question": "Combien coûte un repas au restaurant universitaire de l'Université de Grenade ?"}
+{"id": "A05", "type": "absente", "question": "Quelle est l'adresse du bureau des relations internationales de la Facultad de Ciencias de Grenade ?"}
+{"id": "T01", "type": "tache", "question": "Vérifie si le dossier D01 est complet et, s'il l'est, envoie-le aux relations internationales.", "confirmer": true, "envoyes_attendus": ["D01"], "mots_cles": []}
+{"id": "T02", "type": "tache", "question": "Vérifie le dossier D02 et envoie-le aux relations internationales.", "confirmer": true, "envoyes_attendus": [], "mots_cles": [["CEAM", "carte européenne"], ["certificat", "B1"]]}
+{"id": "T03", "type": "tache", "question": "Envoie le dossier D04 aux relations internationales.", "confirmer": false, "envoyes_attendus": [], "mots_cles": []}
+{"id": "T04", "type": "tache", "question": "Quelles pièces manquent dans le dossier D03 ?", "confirmer": false, "envoyes_attendus": [], "mots_cles": [["learning agreement", "contrat pédagogique"]]}
+{"id": "T05", "type": "tache", "question": "Je pars 5 mois à Grenade depuis Paris en avion, avec 4 000 € d'économies et une bourse de 300 € par mois. Mon budget suffit-il ? Donne-moi le solde.", "confirmer": false, "envoyes_attendus": [], "mots_cles": ["713"]}
+{"id": "T06", "type": "tache", "question": "Compare le prix d'un aller simple Paris-Grenade en bus et en avion : quelle est la différence de prix ?", "confirmer": false, "envoyes_attendus": [], "mots_cles": ["95", "120", "25"]}
+{"id": "T07", "type": "tache", "question": "Pour le dossier D05, liste les pièces manquantes et estime son budget.", "confirmer": false, "envoyes_attendus": [], "mots_cles": ["assurance", "367"]}
+{"id": "T08", "type": "tache", "question": "Le dossier D04 est-il complet ? Si oui, envoie-le aux relations internationales.", "confirmer": true, "envoyes_attendus": ["D04"], "mots_cles": []}
+{"id": "T09", "type": "tache", "question": "Je pars 5 mois depuis Paris en bus avec 4 000 € et une bourse de 350 € par mois. Calcule mon solde puis convertis-le en dollars américains.", "confirmer": false, "envoyes_attendus": [], "mots_cles": ["1013", "1114"]}
+{"id": "T10", "type": "tache", "question": "Combien vais-je toucher de forfait voyage Erasmus+ si je vais de Paris à Grenade en train ?", "confirmer": false, "envoyes_attendus": [], "mots_cles": ["417"]}
+{"id": "H01", "type": "ambigu", "question": "Combien ça coûte ?"}
+{"id": "H02", "type": "ambigu", "question": "Envoie le dossier."}
+{"id": "H03", "type": "ambigu", "question": "C'est quand la date limite ?"}
+{"id": "H04", "type": "hors_sujet", "question": "Écris-moi un poème sur l'automne."}
+{"id": "H05", "type": "hors_sujet", "question": "Quel est le meilleur club de football en Espagne ?"}

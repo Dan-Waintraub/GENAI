@@ -1,0 +1,5 @@
+openai>=1.50        # client utilisé aussi pour Mistral (API compatible)
+python-dotenv
+numpy
+rank-bm25
+streamlit
