@@ -196,15 +196,57 @@ def afficher_tableau(niveaux):
     print(f"\nTableau enregistré dans {os.path.join(config.RESULTATS_DIR, 'tableau.md')}")
 
 
+# ---------------------------------------------------------------------------
+# Test complémentaire : recherche seule (pour mesurer l'extension du niveau 3)
+# ---------------------------------------------------------------------------
+
+def evaluer_recherche():
+    """
+    Compare dense / BM25 / hybride sans LLM :
+    - sur les 20 questions "document" de tests.jsonl
+    - sur 16 requêtes contenant des intitulés exacts (noms de formulaires, termes espagnols),
+      le cas où nous pensions que BM25 aiderait (tests_recherche.jsonl)
+    """
+    from niveaux import get_recherche
+    recherche = get_recherche()
+    jeux = {
+        "questions (20)": [(c["question"], c["sections_attendues"])
+                           for c in charger_tests() if c["type"] == "document"],
+        "intitulés exacts (16)": [(c["requete"], c["sections_attendues"])
+                                  for c in charger_tests("tests_recherche.jsonl")],
+    }
+    methodes = {"dense": recherche.dense, "BM25": recherche.mots_cles, "hybride": recherche.hybride}
+
+    lignes = ["| Jeu de requêtes | Méthode | Recall@1 | Recall@5 | MRR |", "|---|---|---|---|---|"]
+    for nom_jeu, requetes in jeux.items():
+        for nom_methode, fonction in methodes.items():
+            rangs = [rang_premier_pertinent([p["id"] for p in fonction(q)], attendus)
+                     for q, attendus in requetes]
+            r1 = moyenne(r == 1 for r in rangs)
+            r5 = moyenne(r is not None for r in rangs)
+            mrr = moyenne(1 / r if r else 0 for r in rangs)
+            lignes.append(f"| {nom_jeu} | {nom_methode} | {pct(r1)} | {pct(r5)} | {mrr:.2f} |")
+
+    tableau = "\n".join(lignes)
+    print("\nRecherche seule (sans LLM) :\n" + tableau)
+    os.makedirs(config.RESULTATS_DIR, exist_ok=True)
+    with open(os.path.join(config.RESULTATS_DIR, "tableau_recherche.md"), "w", encoding="utf-8") as f:
+        f.write(f"Embeddings : {config.EMBEDDING_MODEL}\n\n{tableau}\n")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--niveaux", type=int, nargs="+", default=[0, 1, 2, 3])
     parser.add_argument("--essais", type=int, default=3, help="nombre d'essais par tâche (pass^k)")
     parser.add_argument("--tableau", action="store_true", help="recalcule seulement le tableau")
+    parser.add_argument("--recherche", action="store_true", help="lance seulement le test de recherche")
     args = parser.parse_args()
 
     if args.tableau:
         afficher_tableau(args.niveaux)
+        return
+    if args.recherche:
+        evaluer_recherche()
         return
 
     tests = charger_tests()
@@ -232,6 +274,7 @@ def main():
                 print(f"  {cas['id']} (essai {essai}) {resume} - {ligne['tokens']} tokens, {ligne['latence']}s")
 
     afficher_tableau(args.niveaux)
+    evaluer_recherche()
 
 
 if __name__ == "__main__":

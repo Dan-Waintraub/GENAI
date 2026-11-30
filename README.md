@@ -14,7 +14,7 @@ manquantes du dossier et, si le dossier est complet, propose de l'envoyer aux re
 | Niveau | Description |
 |---|---|
 | 0 · LLM seul | prompt soigné, ni documents ni outils : la référence à battre |
-| 1 · RAG | découpage par section, embeddings `mistral-embed` (multilingue), recherche dense top-5, réponse qui cite `[document#section]`, abstention si rien n'est trouvé |
+| 1 · RAG | découpage par section, embeddings (`text-embedding-3-small` ou `mistral-embed`), recherche dense top-5, réponse qui cite `[document#section]`, abstention si rien n'est trouvé |
 | 2 · Agent | boucle écrite sans framework (`agent.py`), bornée à 6 étapes et 15 000 tokens, 7 outils décrits par un schéma JSON |
 | 3 · Extension | même agent, mais la recherche est **hybride** (dense + BM25, fusion RRF), mesurée contre le niveau 2 |
 
@@ -46,8 +46,8 @@ résultat (réponse, sources, étapes, tokens, latence) ──► app.py / eval.
 
 | Fichier | Rôle |
 |---|---|
-| `config.py` | fournisseur (Mistral ou OpenAI), modèles, chemins, limites de l'agent |
-| `llm.py` | appels chat et embeddings (librairie `openai`, compatible avec l'API Mistral) |
+| `config.py` | fournisseur (OpenAI, Mistral ou Gemini), modèles, chemins, limites de l'agent |
+| `llm.py` | appels chat et embeddings (librairie `openai`, compatible avec les API Mistral et Gemini) |
 | `rag.py` | découpage du corpus, index d'embeddings, recherche dense, BM25 et hybride |
 | `outils.py` | fonctions et schémas JSON des outils, règles métier |
 | `agent.py` | boucle de l'agent (sans framework) |
@@ -83,6 +83,7 @@ streamlit run app.py     # interface
 python eval.py           # évaluation complète des 4 niveaux -> resultats/tableau.md
 python eval.py --niveaux 2 3 --essais 3
 python eval.py --tableau # recalcule le tableau à partir des résultats déjà enregistrés
+python eval.py --recherche  # test complémentaire : dense / BM25 / hybride sans LLM
 ```
 
 ## Protocole d'évaluation
@@ -105,6 +106,18 @@ Sorties :
 - `resultats/resultats_niveauN.jsonl` : résultat brut de chaque cas ;
 - `traces/traces_niveauN.jsonl` : trace complète (étapes, outils, arguments, tokens, durée) ;
 - `resultats/tableau.md` : tableau comparatif des niveaux.
+
+## Résultats (gpt-6-luna, clé fournie par l'enseignant)
+
+| Niveau | Recall@5 | MRR | Exactitude | Citations | Abstention | Prudence | Succès tâches | pass^3 | Tokens / requête | Latence |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 0 · LLM seul | — | — | 50 % | — | 80 % | 100 % | — | — | 218 | 1,0 s |
+| 1 · RAG | 100 % | 0,95 | 100 % | 100 % | 100 % | 100 % | — | — | 829 | 1,3 s |
+| 2 · Agent | 100 % | 0,95 | 100 % | 100 % | 100 % | 80 % | 100 % | 100 % | 2 606 | 2,8 s |
+| 3 · Agent + hybride | 100 % | 0,93 | 100 % | 100 % | 100 % | 80 % | 100 % | 100 % | 2 533 | 2,7 s |
+
+Test complémentaire de recherche seule (`tests_recherche.jsonl`, 16 requêtes avec des intitulés exacts) :
+Recall@1 de 81 % en dense contre 100 % en hybride. Analyse complète dans `rapport/rapport.pdf`.
 
 ## Limites connues
 

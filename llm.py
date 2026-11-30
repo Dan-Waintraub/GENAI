@@ -23,12 +23,12 @@ def get_client():
 
 
 def _avec_reessais(fonction, *args, **kwargs):
-    """L'offre gratuite de Mistral limite le débit : on réessaie quelques fois en attendant."""
-    for essai in range(6):
+    """Les offres gratuites limitent le nombre de requêtes par minute : on réessaie en attendant."""
+    for essai in range(8):
         try:
             return fonction(*args, **kwargs)
         except (RateLimitError, APIConnectionError, InternalServerError) as e:
-            attente = 2 * (essai + 1)
+            attente = 5 * (essai + 1)
             print(f"  [API] {type(e).__name__}, nouvel essai dans {attente}s...")
             time.sleep(attente)
     # dernier essai, on laisse l'erreur remonter si ça échoue encore
@@ -41,7 +41,11 @@ def chat(messages, tools=None):
     Renvoie (message, nb_tokens) où message est l'objet renvoyé par l'API.
     """
     client = get_client()
-    params = {"model": config.CHAT_MODEL, "messages": messages, "temperature": 0}
+    params = {"model": config.CHAT_MODEL, "messages": messages}
+    if config.TEMPERATURE is not None:
+        params["temperature"] = config.TEMPERATURE
+    if config.REASONING_EFFORT is not None:
+        params["reasoning_effort"] = config.REASONING_EFFORT
     if tools:
         params["tools"] = tools
     reponse = _avec_reessais(client.chat.completions.create, **params)

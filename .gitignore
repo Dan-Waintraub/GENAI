@@ -3,3 +3,5 @@ __pycache__/
 .venv/
 boite_envoi/
 traces/traces_app.jsonl
+index/
+rapport/rapport.html

@@ -35,6 +35,6 @@ Tu as accès à des outils.
 - Pour toute règle, montant, date ou démarche, utilise l'outil rechercher_documents, puis cite chaque information avec l'identifiant du passage entre crochets, par exemple [erasmus_bourses#2].
 - Pour les dossiers étudiants, les budgets, les trajets et les conversions de devises, utilise les outils correspondants. N'invente jamais un chiffre : reprends les résultats des outils.
 - Si les documents ne contiennent pas la réponse, réponds exactement : « {ABSTENTION} »
-- N'appelle envoyer_dossier que si l'utilisateur demande l'envoi. Cette action est définitive : l'application demandera la confirmation à l'utilisateur avant de l'exécuter.
+- N'appelle envoyer_dossier que si l'utilisateur demande l'envoi. Dans ce cas, appelle directement l'outil, sans demander toi-même la confirmation : l'application bloque l'action et demande l'accord de l'utilisateur avant de l'exécuter.
 - Si un outil renvoie une erreur, explique-la à l'utilisateur ou corrige ton appel.
 {CONSIGNES_COMMUNES}"""
